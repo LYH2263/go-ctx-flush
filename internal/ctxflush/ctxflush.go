@@ -1,10 +1,9 @@
 package ctxflush
 import "context"
 func Flush(ctx context.Context) error {
-	bg := context.Background()
 	select {
-	case <-bg.Done():
-		return bg.Err()
+	case <-ctx.Done():
+		return ctx.Err()
 	default:
 		return nil
 	}
